@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Механика · Сивухин т.1 · Ответы к экзамену</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="testModal" class="modal-overlay">
+    <div class="modal-glass-container liquid-glass">
+        <div class="modal-header">
+            <div class="modal-tabs">
+                <button id="showQuizBtn" class="modal-tab-btn active">Тест</button>
+                <button id="showHistoryBtn" class="modal-tab-btn">История</button>
+            </div>
+            <button id="closeTestBtn" class="close-icon">&times;</button>
+        </div>
+        
+        <div id="quizContainer">
+            <div id="quizStartView" class="view-section">
+                <div class="glass-icon">🎓</div>
+                <p class="quiz-intro">Проверьте свои знания по курсу механики Сивухина. 10 случайных вопросов.</p>
+                <button id="startQuizAction" class="apple-button large">Начать сессию</button>
+            </div>
+            
+            <div id="quizQuestionView" class="view-section" style="display:none;">
+                <div class="progress-container">
+                    <div id="progressBar" class="progress-bar-fill"></div>
+                </div>
+                <h3 id="questionText">Вопрос...</h3>
+                <div id="optionsContainer" class="options-list"></div>
+            </div>
+
+            <div id="quizResultView" class="view-section" style="display:none;">
+                <div class="result-circle">
+                    <span id="scoreValue">0%</span>
+                </div>
+                <h3>Тест завершен</h3>
+                <p id="resultMessage">...</p>
+                <button id="restartQuizBtn" class="apple-button">Попробовать снова</button>
+            </div>
+
+            <div id="quizHistoryView" class="view-section" style="display:none;">
+                <div id="historyList" class="history-list">
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="ambient-light one"></div>
+<div class="ambient-light two"></div>
+
+<div class="main-container">
+    <header class="app-header glass-panel">
+        <div class="header-content">
+            <div>
+                <h1>⚛️ Механика</h1>
+                <p class="subtitle">По материалам Д.В. Сивухина, том 1</p>
+            </div>
+            <button id="openTestBtn" class="apple-button">
+                <span class="icon">🎓</span> Пройти тест
+            </button>
+        </div>
+        <div class="meta-info">Экзаменационные ответы • Строго по учебнику</div>
+    </header>
+
+    <nav class="tabs-scroll-container">
+        <div class="tabs-wrapper" id="mainTabs">
+            <button class="tab-button active" data-tab="tab1">1. Введение</button>
+            <button class="tab-button" data-tab="tab2">2. Кинематика МТ</button>
+            <button class="tab-button" data-tab="tab3">3. Задачи кинематики</button>
+            <button class="tab-button" data-tab="tab4">4. Кинематика АТТ</button>
+            <button class="tab-button" data-tab="tab5">5. Инерция, ИСО</button>
+            <button class="tab-button" data-tab="tab6">6. Законы Ньютона</button>
+            <button class="tab-button" data-tab="tab7">7. Фундаментальные силы</button>
+            <button class="tab-button" data-tab="tab8">8. НИСО</button>
+            <button class="tab-button" data-tab="tab9">9. Работа, энергия</button>
+            <button class="tab-button" data-tab="tab10">10. Динамика СМТ</button>
+            <button class="tab-button" data-tab="tab11">11. Энергия СМТ</button>
+            <button class="tab-button" data-tab="tab12">12. Задача двух тел</button>
+            <button class="tab-button" data-tab="tab13">13. Тела перем. массы</button>
+            <button class="tab-button" data-tab="tab14">14. Динамика ТТ</button>
+            <button class="tab-button" data-tab="tab15">15. Вращение оси</button>
+            <button class="tab-button" data-tab="tab16">16. Плоское движение</button>
+            <button class="tab-button" data-tab="tab17">17. Классиф. волчков</button>
+            <button class="tab-button" data-tab="tab18">18. Гироскопы</button>
+            <button class="tab-button" data-tab="tab19">19. Деформации</button>
+            <button class="tab-button" data-tab="tab20">20. Тяготение</button>
+            <button class="tab-button" data-tab="tab21">21. Поле Земли</button>
+            <button class="tab-button" data-tab="tab22">22. Колебания</button>
+            <button class="tab-button" data-tab="tab23">23. Гидростатика</button>
+            <button class="tab-button" data-tab="tab24">24. Уравнение Бернулли</button>
+            <button class="tab-button" data-tab="tab25">25. Волны</button>
+            <button class="tab-button" data-tab="tab26">26. СТО</button>
+        </div>
+    </nav>
+
+    <main class="content-area glass-panel">
+        <div id="tab1" class="tab-content active">
+            <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub1-1">1.1 Предмет, модели</button>
+                <button class="subtab-button" data-sub="sub1-2">1.2 Физ. величины, СИ</button>
+            </div>
+            <div id="sub1-1" class="subtab-content active fade-in">
+                <h3>📘 Физика, материя, абстракции (Сивухин, Введение, §1, §6)</h3>
+                <p><strong>Физика</strong> — наука о простейших и вместе с тем наиболее общих формах движения материи и их взаимных превращениях. <strong>Предмет механики</strong> — механическое движение, т.е. изменение положения тел в пространстве с течением времени. <strong>Материя</strong> — объективная реальность, существующая в виде вещества и поля. Основные свойства: неуничтожимость, движение, пространственно-временная протяжённость.</p>
+                <p><strong>Основная задача физики</strong> — свести наблюдаемые явления к немногим фундаментальным законам, выразить их математически и проверить экспериментом. Опыт — единственный критерий правильности теории.</p>
+                <p><strong>Роль абстракций и моделей</strong>: ни одно реальное тело не обладает свойствами идеальных объектов (материальная точка, абсолютно твёрдое тело, идеальная жидкость). Эти абстракции позволяют построить строгую теорию, отвлекаясь от несущественных деталей (Сивухин, §2, §44).</p>
+                <div class="sivukhin-ref">Сивухин, т.1: Введение с.11–15; §1 с.16–22; §2 с.28–29; §6 с.44–48.</div>
+            </div>
+            <div id="sub1-2" class="subtab-content fade-in">
+                <h3>📏 Физические величины, система СИ (Сивухин, §1, §86–88)</h3>
+                <p><strong>Физическая величина</strong> — характеристика свойств физических объектов, общая в качественном отношении, но индивидуальная в количественном. Измерение — нахождение значения величины опытным путём с помощью эталонов.</p>
+                <p><strong>Принцип построения системы единиц</strong>: выбор основных независимых величин и эталонов; остальные (производные) выражаются через основные. В механике основные величины — длина, масса, время (LMT).</p>
+                <p><strong>Международная система СИ (1960)</strong>: основные единицы — метр (м), килограмм (кг), секунда (с), ампер (А), кельвин (К), моль (моль), кандела (кд). Эталон метра — 1 650 763,73 длин волн оранжевой линии Kr-86; секунда — 9 192 631 770 периодов излучения Cs-133. Производные единицы: ньютон (Н = кг·м/с²), джоуль (Дж = Н·м), ватт (Вт = Дж/с).</p>
+                <div class="sivukhin-ref">Сивухин, §1 (эталоны), §86–87 (размерность, системы единиц), с.429–432.</div>
+            </div>
+        </div>
+
+        <div id="tab2" class="tab-content">
+            <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub2-1">2.1 Пространство и векторы</button>
+                <button class="subtab-button" data-sub="sub2-2">2.2 Скорость и ускорение</button>
+                <button class="subtab-button" data-sub="sub2-3">2.3 Угловые величины</button>
+            </div>
+            <div id="sub2-1" class="subtab-content active fade-in">
+                <h3>Пространство и время. Системы отсчёта. Полярные и аксиальные векторы</h3>
+                <p><strong>Пространство</strong> в классической механике — трёхмерное, евклидово, однородное, изотропное. <strong>Время</strong> — абсолютное, единое для всех систем отсчёта (§1). <strong>Система отсчёта</strong> = тело отсчёта + координатные оси + часы.</p>
+                <p><strong>Векторы</strong>: <em>полярные</em> (скорость, сила, ускорение) — при инверсии координат меняют знак; <em>аксиальные</em> (угловая скорость, момент силы, момент импульса) — не меняют знак при инверсии, преобразуются как векторное произведение полярных векторов (§7).</p>
+                <div class="sivukhin-ref">Сивухин, §1 с.16–28, §7 с.48–60.</div>
+            </div>
+            <div id="sub2-2" class="subtab-content fade-in">
+                <h3>Материальная точка. Способы описания. Кинематические характеристики</h3>
+                <p><strong>Материальная точка (МТ)</strong> — тело, размерами которого в условиях данной задачи можно пренебречь (§2).</p>
+                <p><strong>Способы описания</strong>: векторный (радиус-вектор <strong>r</strong>(t)), координатный (x(t), y(t), z(t)), естественный (траекторный — s(t)).</p>
+                <p><strong>Перемещение</strong> Δ<strong>r</strong> = <strong>r</strong>(t+Δt)−<strong>r</strong>(t). <strong>Путь</strong> Δs — длина участка траектории.</p>
+                <p><strong>Скорость</strong> (мгновенная): <strong>v</strong> = d<strong>r</strong>/dt, направлена по касательной к траектории (§3–4). <strong>Ускорение</strong>: <strong>a</strong> = d<strong>v</strong>/dt = d²<strong>r</strong>/dt².</p>
+                <p><strong>Тангенциальное ускорение</strong> a<sub>τ</sub> = dv/dt · τ — изменяет модуль скорости. <strong>Нормальное ускорение</strong> a<sub>n</sub> = v²/ρ · n — изменяет направление (ρ — радиус кривизны). Полное ускорение <strong>a</strong> = <strong>a</strong><sub>τ</sub> + <strong>a</strong><sub>n</sub> (§4).</p>
+                <div class="sivukhin-ref">Сивухин, §2–4.</div>
+            </div>
+            <div id="sub2-3" class="subtab-content fade-in">
+                <h3>Угловая скорость и угловое ускорение</h3>
+                <p>Для вращательного движения МТ по окружности: <strong>угловая скорость</strong> ω = dφ/dt, вектор направлен вдоль оси вращения (правило буравчика). <strong>Угловое ускорение</strong> ε = dω/dt.</p>
+                <p>Связь линейных и угловых величин: v = ωr, a<sub>τ</sub> = εr, a<sub>n</sub> = ω²r = v²/r. В векторной форме: <strong>v</strong> = [ω<strong>r</strong>], <strong>a</strong><sub>n</sub> = [ω[ω<strong>r</strong>]] (§4, §7).</p>
+                <div class="sivukhin-ref">Сивухин, §3 с.33, §46.</div>
+            </div>
+        </div>
+
+        <div id="tab3" class="tab-content">
+            <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub3-1">3.1 Прямая/обратная задачи</button>
+                <button class="subtab-button" data-sub="sub3-2">3.2 Состояние, путь</button>
+            </div>
+            <div id="sub3-1" class="subtab-content active fade-in">
+                <h3>Определение скорости и ускорения по закону движения (прямая задача)</h3>
+                <p>Задан закон движения <strong>r</strong>(t) (или x(t), y(t), z(t)). Тогда <strong>v</strong>(t) = d<strong>r</strong>/dt, <strong>a</strong>(t) = d²<strong>r</strong>/dt². Пример: равномерное движение по окружности — центростремительное ускорение a = ω²r.</p>
+                <p><strong>Обратная задача</strong>: по известному ускорению <strong>a</strong>(t) и начальным условиям <strong>r</strong>(0), <strong>v</strong>(0) интегрированием находят скорость и закон движения. В случае постоянного ускорения: <strong>v</strong> = <strong>v</strong>₀ + <strong>a</strong>t, <strong>r</strong> = <strong>r</strong>₀ + <strong>v</strong>₀t + <strong>a</strong>t²/2 (§3, §14).</p>
+            </div>
+            <div id="sub3-2" class="subtab-content fade-in">
+                <h3>Понятие состояния МТ. Начальные условия. Длина пути</h3>
+                <p><strong>Состояние</strong> материальной точки в классической механике определяется её радиус-вектором и скоростью (6 скалярных величин). Дифференциальное уравнение движения второго порядка требует задания двух начальных условий (координаты и скорости).</p>
+                <p><strong>Длина пути</strong> (пройденный путь) — скалярная величина S = ∫|v| dt. При движении в одном направлении совпадает с модулем перемещения, в общем случае — интеграл от модуля скорости (§3).</p>
+                <div class="sivukhin-ref">Сивухин, §3, §14.</div>
+            </div>
+        </div>
+
+        <div id="tab4" class="tab-content">
+            <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub4-1">4.1 Модель АТТ</button>
+                <button class="subtab-button" data-sub="sub4-2">4.2 Поступательное/вращение</button>
+                <button class="subtab-button" data-sub="sub4-3">4.3 Плоское движение</button>
+            </div>
+            <div id="sub4-1" class="subtab-content active fade-in">
+                <h3>Абсолютно твёрдое тело (АТТ). Степени свободы</h3>
+                <p><strong>АТТ</strong> — идеализированная система материальных точек, расстояния между которыми неизменны (§44). <strong>Число степеней свободы</strong> свободного твёрдого тела — 6: 3 координаты центра масс и 3 угла (эйлеровы), задающие ориентацию (§8).</p>
+            </div>
+            <div id="sub4-2" class="subtab-content fade-in">
+                <h3>Поступательное и вращательное движение. Инвариантность угловой скорости</h3>
+                <p><strong>Поступательное</strong>: любая прямая, связанная с телом, остаётся параллельной себе; скорости и ускорения всех точек одинаковы. <strong>Вращение вокруг неподвижной оси</strong>: все точки движутся по окружностям, угловая скорость ω едина для всего тела, <strong>v</strong> = [ω<strong>r</strong>]. <strong>Инвариантность</strong> ω означает, что её величина и направление не зависят от выбора точки на оси (§45–46).</p>
+            </div>
+            <div id="sub4-3" class="subtab-content fade-in">
+                <h3>Плоское движение. Мгновенная ось вращения</h3>
+                <p><strong>Плоское движение</strong> — скорости всех точек параллельны фиксированной плоскости. Сводится к поступательному движению полюса и вращению вокруг оси, проходящей через полюс. <strong>Мгновенная ось вращения</strong> (мгновенный центр скоростей) — геометрическое место точек тела с нулевой скоростью в данный момент; в плоском движении это точка пересечения перпендикуляров к скоростям (§45, §47).</p>
+                <div class="sivukhin-ref">Сивухин, §44–48.</div>
+            </div>
+        </div>
+
+        <div id="tab5" class="tab-content">
+            <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub5-1">5.1 Инерция, ИСО</button>
+                <button class="subtab-button" data-sub="sub5-2">5.2 Галилей</button>
+            </div>
+            <div id="sub5-1" class="subtab-content active fade-in">
+                <h3>Закон инерции. Инерциальные системы отсчета</h3>
+                <p><strong>Закон инерции (Галилей, Ньютон)</strong>: всякое тело сохраняет состояние покоя или равномерного прямолинейного движения, пока действие других тел не заставит его изменить это состояние. <strong>Свободное тело</strong> — абстракция, на которое не действуют внешние силы.</p>
+                <p><strong>Инерциальная система отсчета (ИСО)</strong> — система, в которой свободная материальная точка движется равномерно и прямолинейно (или покоится). Существование хотя бы одной ИСО постулируется первым законом. Земная система неинерциальна (суточное вращение); гелиоцентрическая система — приближённо инерциальна (§9).</p>
+            </div>
+            <div id="sub5-2" class="subtab-content fade-in">
+                <h3>Преобразования Галилея. Сложение скоростей. Принцип относительности</h3>
+                <p>Пусть ИСО S' движется относительно ИСО S со скоростью V вдоль оси X. Тогда преобразования Галилея: x' = x – Vt, y' = y, z' = z, t' = t. Скорости: v' = v – V (закон сложения скоростей). Ускорение инвариантно: a' = a.</p>
+                <p><strong>Принцип относительности Галилея</strong>: законы механики Ньютона одинаковы во всех инерциальных системах отсчёта; никакими механическими опытами внутри замкнутой системы нельзя обнаружить её равномерное прямолинейное движение (§15).</p>
+                <div class="sivukhin-ref">Сивухин, §9, §15.</div>
+            </div>
+        </div>
+
+        <div id="tab6" class="tab-content">
+            <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub6-1">6.1 Три закона Ньютона</button>
+                <button class="subtab-button" data-sub="sub6-2">6.2 Уравнение моментов</button>
+            </div>
+            <div id="sub6-1" class="subtab-content active fade-in">
+                <h3>Законы Ньютона. Масса, сила, импульс</h3>
+                <p><strong>1-й закон</strong> — существование ИСО (см. билет 5). <strong>2-й закон</strong>: производная импульса материальной точки по времени равна действующей силе: d<strong>p</strong>/dt = <strong>F</strong>. В нерелятивистском приближении <strong>p</strong> = m<strong>v</strong>, m = const, тогда m<strong>a</strong> = <strong>F</strong>. <strong>3-й закон</strong>: силы взаимодействия двух материальных точек равны по величине, противоположны по направлению и действуют вдоль прямой, соединяющей эти точки: <strong>F</strong>₁₂ = –<strong>F</strong>₂₁ (§10–12).</p>
+                <p><strong>Принцип независимости действия сил</strong>: результирующая сила, действующая на точку, равна векторной сумме сил, создаваемых каждым источником в отдельности (подтверждается опытом для гравитационных, кулоновских, упругих сил).</p>
+            </div>
+            <div id="sub6-2" class="subtab-content fade-in">
+                <h3>Уравнение моментов для материальной точки</h3>
+                <p><strong>Момент импульса</strong> (относительно точки O): <strong>L</strong> = [<strong>r</strong> × <strong>p</strong>]. <strong>Момент силы</strong>: <strong>M</strong> = [<strong>r</strong> × <strong>F</strong>]. Уравнение моментов: d<strong>L</strong>/dt = <strong>M</strong> (следует из второго закона Ньютона). <strong>Закон сохранения момента импульса для МТ</strong>: если момент внешних сил относительно точки O равен нулю, то <strong>L</strong> = const. В частности, для центральной силы (<strong>F</strong> ∥ <strong>r</strong>) момент силы равен нулю, поэтому момент импульса сохраняется — это эквивалентно второму закону Кеплера (теорема площадей) (§30–31).</p>
+                <div class="sivukhin-ref">Сивухин, §30–33.</div>
+            </div>
+        </div>
+
+        <div id="tab7" class="tab-content">
+            <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub7-1">7.1 Фундаментальные силы</button>
+                <button class="subtab-button" data-sub="sub7-2">7.2 Трение и упругость</button>
+            </div>
+            <div id="sub7-1" class="subtab-content active fade-in">
+                <h3>Фундаментальные взаимодействия. Закон всемирного тяготения, Кулона, сила Лоренца</h3>
+                <p>В природе существует четыре типа фундаментальных взаимодействий: гравитационное, электромагнитное, сильное (ядерное), слабое. В макроскопической механике рассматриваются гравитационные и электромагнитные (как дальнодействующие).</p>
+                <p><strong>Закон всемирного тяготения Ньютона</strong>: F = G·m₁m₂/r², G = 6,67·10⁻¹¹ Н·м²/кг² (§55). <strong>Закон Кулона</strong> (электростатика): F = k·|q₁q₂|/r², в СИ k = 1/(4πε₀). <strong>Сила Лоренца</strong>: <strong>F</strong> = q(<strong>E</strong> + [<strong>v</strong>×<strong>B</strong>]) — действует на заряд в электромагнитном поле.</p>
+            </div>
+            <div id="sub7-2" class="subtab-content fade-in">
+                <h3>Упругая сила. Силы трения (покоя, скольжения, качения). Занос и застой</h3>
+                <p><strong>Упругая сила</strong> — возникает при деформации тел; при малых деформациях подчиняется закону Гука: F = –kx (для пружины), σ = Eε (нормальное напряжение) (§11, §74).</p>
+                <p><strong>Трение покоя</strong>: сила трения покоя принимает значения от 0 до μ₀N и препятствует началу движения. <strong>Трение скольжения</strong>: F<sub>тр</sub> = μN, причём μ обычно меньше μ₀ и слабо зависит от скорости. <strong>Трение качения</strong> — момент силы трения качения пропорционален нормальной реакции: M = kN, сопротивление значительно меньше, чем при скольжении. <strong>Явление заноса</strong> — при превышении предельной силы трения покоя начинается боковое скольжение. <strong>Застой</strong> — область положений равновесия при наличии сухого трения (§17, задачи).</p>
+                <div class="sivukhin-ref">Сивухин, §11 (упругость), §17 (трение), §75–77 (деформации).</div>
+            </div>
+        </div>
+
+        <div id="tab8" class="tab-content">
+            <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub8-1">8.1 Силы инерции</button>
+            </div>
+            <div id="sub8-1" class="subtab-content active fade-in">
+                <h3>Неинерциальные системы отсчета. Силы инерции</h3>
+                <p>Если система отсчёта движется с ускорением относительно ИСО, законы Ньютона в ней не выполняются. Для сохранения формы уравнений движения вводят <strong>силы инерции</strong>.</p>
+                <p>1) <strong>Поступательно движущаяся НИСО</strong> с ускорением <strong>a</strong><sub>0</sub>: добавляется сила инерции <strong>F</strong><sub>ин</sub> = –m<strong>a</strong><sub>0</sub>.</p>
+                <p>2) <strong>Равномерно вращающаяся система</strong> (угловая скорость ω): центробежная сила <strong>F</strong><sub>цб</sub> = –m[ω×[ω×<strong>r</strong>]] и сила Кориолиса <strong>F</strong><sub>кор</sub> = –2m[ω×<strong>v</strong>'], где <strong>v</strong>' — скорость относительно вращающейся системы. Силы инерции проявляются, например, в отклонении падающих тел к востоку, маятнике Фуко, приливах (§63–69).</p>
+                <div class="sivukhin-ref">Сивухин, гл. IX, §63–65.</div>
+            </div>
+        </div>
+
+        <div id="tab9" class="tab-content">
+            <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub9-1">9.1 Работа и мощность</button>
+                <button class="subtab-button" data-sub="sub9-2">9.2 Потенциал и ЗСЭ</button>
+            </div>
+            <div id="sub9-1" class="subtab-content active fade-in">
+                <h3>Работа, мощность, кинетическая энергия</h3>
+                <p><strong>Элементарная работа</strong>: dA = <strong>F</strong>·d<strong>r</strong> = F·ds·cosα. Работа на конечном пути: A = ∫<strong>F</strong>·d<strong>r</strong>. <strong>Мощность</strong>: P = dA/dt = <strong>F</strong>·<strong>v</strong>. Единицы: 1 Дж = 1 Н·м, 1 Вт = 1 Дж/с.</p>
+                <p><strong>Кинетическая энергия</strong> материальной точки: K = mv²/2 = p²/(2m). Теорема о кинетической энергии: работа равнодействующей силы равна приращению кинетической энергии: A₁₂ = K₂ – K₁. Выполняется как в нерелятивистской, так и в релятивистской механике (с соответствующим выражением для K) (§22).</p>
+            </div>
+            <div id="sub9-2" class="subtab-content fade-in">
+                <h3>Консервативные и неконсервативные силы. Потенциальная энергия. Закон сохранения энергии</h3>
+                <p><strong>Консервативные силы</strong> — работа не зависит от формы пути, определяется только начальным и конечным положениями; работа по замкнутому контуру равна нулю. Примеры: сила тяжести, упругая сила, кулоновские силы. <strong>Неконсервативные</strong>: силы трения, сопротивления (диссипативные).</p>
+                <p><strong>Потенциальная энергия</strong> U(<strong>r</strong>) вводится для консервативных сил: работа A₁₂ = U₁ – U₂. Связь силы и потенциальной энергии: <strong>F</strong> = –grad U (в декартовых координатах F<sub>x</sub> = –∂U/∂x и т.д.) (§29).</p>
+                <p><strong>Закон сохранения механической энергии</strong>: в системе, где действуют только консервативные силы, полная механическая энергия E = K + U остаётся постоянной. При наличии диссипации E убывает (§25).</p>
+                <div class="sivukhin-ref">Сивухин, §22–25, §29.</div>
+            </div>
+        </div>
+
+        <div id="tab10" class="tab-content">
+            <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub10-1">10.1 Импульс СМТ</button>
+                <button class="subtab-button" data-sub="sub10-2">10.2 Моменты СМТ</button>
+            </div>
+            <div id="sub10-1" class="subtab-content active fade-in">
+                <h3>Система материальных точек. Центр масс. Закон сохранения импульса</h3>
+                <p>Импульс системы <strong>P</strong> = Σmᵢ<strong>v</strong>ᵢ. Внутренние силы — попарно равны и противоположны, их сумма равна нулю. Уравнение движения СМТ: d<strong>P</strong>/dt = <strong>F</strong><sup>(e)</sup> (геометрическая сумма внешних сил). Центр масс: <strong>R</strong> = (Σmᵢ<strong>r</strong>ᵢ)/M, <strong>V</strong> = d<strong>R</strong>/dt, тогда <strong>P</strong> = M<strong>V</strong>. Теорема о движении центра масс: центр масс движется как материальная точка с массой M под действием внешних сил (§19). Закон сохранения импульса: в замкнутой системе (<strong>F</strong><sup>(e)</sup> = 0) <strong>P</strong> = const.</p>
+            </div>
+            <div id="sub10-2" class="subtab-content fade-in">
+                <h3>Уравнение моментов для СМТ. Закон сохранения момента импульса</h3>
+                <p>Момент импульса системы относительно точки O: <strong>L</strong> = Σ[<strong>r</strong>ᵢ×<strong>p</strong>ᵢ]. Момент внешних сил: <strong>M</strong> = Σ[<strong>r</strong>ᵢ×<strong>F</strong>ᵢ<sup>(e)</sup>]. Уравнение моментов: d<strong>L</strong>/dt = <strong>M</strong>. Относительно центра масс уравнение имеет тот же вид, даже если центр масс движется ускоренно (§37). Закон сохранения момента импульса: если суммарный момент внешних сил равен нулю, <strong>L</strong> = const (§32–33).</p>
+            </div>
+        </div>
+
+        <div id="tab11" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub11-1">11.1 Работа сил</button>
+                <button class="subtab-button" data-sub="sub11-2">11.2 Энергия и ЗСЭ</button>
+            </div>
+            <div id="sub11-1" class="subtab-content active fade-in">
+                <h3>Работа внутренних и внешних сил</h3>
+                <p>Полная работа всех сил (внутренних и внешних) идёт на приращение кинетической энергии системы: dK = dA<sub>внеш</sub> + dA<sub>внутр</sub>. Работа внутренних сил в общем случае не равна нулю (например, работа сил упругости между частицами). Для абсолютно твёрдого тела сумма работ внутренних сил равна нулю (§22, §33).</p>
+            </div>
+            <div id="sub11-2" class="subtab-content fade-in">
+                <h3>Кинетическая энергия системы. Собственная потенциальная энергия. ЗСЭ</h3>
+                <p>Теорема Кёнига: K = ½MV² + K<sub>отн</sub>, где K<sub>отн</sub> — кинетическая энергия в системе центра масс (§23). Собственная потенциальная энергия взаимодействия частиц системы U<sub>внутр</sub> (для консервативных внутренних сил) определяется конфигурацией. Полная механическая энергия E = K + U<sub>внеш</sub> + U<sub>внутр</sub> сохраняется, если система замкнута и все силы консервативны. Диссипативные силы приводят к убыли E (§25, §27).</p>
+            </div>
+        </div>
+
+        <div id="tab12" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub12-1">12.1 Задача двух тел</button>
+                <button class="subtab-button" data-sub="sub12-2">12.2 Ц-система</button>
+            </div>
+            <div id="sub12-1" class="subtab-content active fade-in">
+                <h3>Задача двух тел. Приведенная масса</h3>
+                <p>Движение двух взаимодействующих тел сводится к движению одного тела с приведённой массой μ = m₁m₂/(m₁+m₂) относительно другого. Уравнение: μ(d²<strong>r</strong>/dt²) = <strong>F</strong> (где <strong>r</strong> = <strong>r</strong>₂–<strong>r</strong>₁) (§20).</p>
+                <p><strong>Абсолютно неупругое столкновение</strong>: тела слипаются, скорость после удара v = (m₁v₁+m₂v₂)/(m₁+m₂), потеря кинетической энергии ΔK = ½μ(v₁–v₂)² (§26). <strong>Абсолютно упругое столкновение</strong>: сохраняются импульс и кинетическая энергия. Формулы для скоростей после центрального удара: v₁' = (m₁–m₂)/(m₁+m₂) v₁ + (2m₂)/(m₁+m₂) v₂ и аналогично для v₂' (§28).</p>
+            </div>
+            <div id="sub12-2" class="subtab-content fade-in">
+                <h3>Картина столкновений в Ц-системе. Лобовое и нелобовое</h3>
+                <p>В системе центра масс (Ц-системе) сумма импульсов равна нулю; при упругом столкновении скорости частиц меняют направление на противоположное, сохраняя величину. Лобовой удар — скорости направлены вдоль линии центров; при нелобовом упругом ударе одинаковых масс частицы разлетаются под прямым углом (§28, задачи).</p>
+            </div>
+        </div>
+
+        <div id="tab13" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub13-1">13.1 Уравнение Мещерского</button>
+            </div>
+            <div id="sub13-1" class="subtab-content active fade-in">
+                <h3>Динамика тел переменной массы. Реактивное движение</h3>
+                <p>Уравнение Мещерского (движение точки с переменной массой): m d<strong>v</strong>/dt = <strong>F</strong><sup>(e)</sup> + <strong>v</strong><sub>отн</sub> dm/dt, где <strong>v</strong><sub>отн</sub> — скорость отделяющихся частиц относительно тела. Для ракеты в отсутствие внешних сил: m dv = –v<sub>отн</sub> dm, отсюда <strong>формула Циолковского</strong>: v = v<sub>отн</sub> ln(m₀/m). Релятивистское обобщение: m₀/m = ((1+β)/(1–β))^(c/(2v<sub>отн</sub>)) (§21).</p>
+            </div>
+        </div>
+
+        <div id="tab14" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub14-1">14.1 Уравнения движения ТТ</button>
+            </div>
+            <div id="sub14-1" class="subtab-content active fade-in">
+                <h3>Уравнения движения твёрдого тела. Пара сил</h3>
+                <p>Движение твёрдого тела описывается двумя уравнениями: 1) d<strong>P</strong>/dt = <strong>F</strong><sup>(e)</sup> (движение центра масс); 2) d<strong>L</strong>/dt = <strong>M</strong><sup>(e)</sup> (изменение момента импульса относительно центра масс или неподвижной точки). <strong>Пара сил</strong> — две равные по модулю, противоположные по направлению силы, не лежащие на одной прямой; момент пары не зависит от выбора точки и равен произведению силы на плечо (§44, §30).</p>
+            </div>
+        </div>
+
+        <div id="tab15" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub15-1">15.1 Момент инерции</button>
+                <button class="subtab-button" data-sub="sub15-2">15.2 Энергия вращения</button>
+            </div>
+            <div id="sub15-1" class="subtab-content active fade-in">
+                <h3>Момент инерции. Теорема Гюйгенса–Штейнера. Вычисление</h3>
+                <p>Момент инерции относительно оси: I = Σ mᵢrᵢ² (rᵢ — расстояние до оси). <strong>Теорема Штейнера</strong>: момент инерции относительно произвольной оси равен моменту относительно параллельной оси через центр масс плюс произведение массы на квадрат расстояния между осями: I = I<sub>C</sub> + md² (§35). Примеры: тонкий стержень I<sub>C</sub> = ml²/12; диск I = mR²/2; шар I = 2/5 mR²; сфера I = 2/3 mR² (§36).</p>
+            </div>
+            <div id="sub15-2" class="subtab-content fade-in">
+                <h3>Кинетическая энергия вращения</h3>
+                <p>При вращении вокруг неподвижной оси кинетическая энергия K = ½Iω² = L²/(2I). Момент импульса L = Iω. Уравнение динамики вращения: I dω/dt = M (если I = const) (§33).</p>
+            </div>
+        </div>
+
+        <div id="tab16" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub16-1">16.1 Плоское движение</button>
+            </div>
+            <div id="sub16-1" class="subtab-content active fade-in">
+                <h3>Плоское движение. Скатывание цилиндра. Трение качения</h3>
+                <p>Кинетическая энергия при плоском движении: K = ½MV<sub>C</sub>² + ½I<sub>C</sub>ω² (сумма энергии поступательного движения центра масс и вращательной относительно ЦМ). Скатывание цилиндра с наклонной плоскости без скольжения: уравнение движения Mg sinα – F<sub>тр</sub> = Ma, Iε = F<sub>тр</sub>R, a = εR, откуда a = g sinα / (1 + I/(MR²)). Для сплошного цилиндра I = ½MR² → a = ⅔g sinα. Трение качения: сопротивление обусловлено деформацией поверхности; момент сил трения качения пропорционален нормальной реакции: M = kN, где k — плечо трения качения (§48, §95).</p>
+            </div>
+        </div>
+
+        <div id="tab17" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub17-1">17.1 Классификация</button>
+            </div>
+            <div id="sub17-1" class="subtab-content active fade-in">
+                <h3>Классификация волчков (гироскопов)</h3>
+                <p>По тензору инерции: <strong>шаровой волчок</strong> (I₁ = I₂ = I₃), <strong>симметричный волчок</strong> (I₁ = I₂ ≠ I₃), <strong>асимметричный волчок</strong> (I₁ ≠ I₂ ≠ I₃). Свободное вращение (по инерции) устойчиво относительно осей с максимальным и минимальным моментами инерции, неустойчиво относительно средней оси (§54). По наличию момента внешних сил: свободный гироскоп, тяжелый гироскоп (прецессия, нутация).</p>
+            </div>
+        </div>
+
+        <div id="tab18" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub18-1">18.1 Свободные оси</button>
+                <button class="subtab-button" data-sub="sub18-2">18.2 Прецессия</button>
+            </div>
+            <div id="sub18-1" class="subtab-content active fade-in">
+                <h3>Свободные оси вращения. Гироскопы</h3>
+                <p>Свободные оси — главные оси инерции, вокруг которых тело может вращаться без воздействия внешних моментов. Вращение вокруг главных осей устойчиво для осей с наибольшим и наименьшим I, неустойчиво для промежуточной оси (§53–54). <strong>Гироскоп</strong> — быстро вращающееся симметричное тело, способное поворачивать ось вращения. Свободный гироскоп сохраняет направление оси в пространстве (инерциальная ориентация) (§49).</p>
+            </div>
+            <div id="sub18-2" class="subtab-content fade-in">
+                <h3>Прецессия гироскопа. Гироскопические силы</h3>
+                <p>Под действием момента силы тяжести (относительно точки опоры) ось гироскопа прецессирует с угловой скоростью Ω = M/L = mgl/(Iω) (для симметричного гироскопа) — приближённая теория (§50). <strong>Гироскопические силы</strong> — силы инерции, возникающие при повороте оси гироскопа, проявляются в гироскопических явлениях (гирокомпас, гироскопический момент) (§51).</p>
+            </div>
+        </div>
+
+        <div id="tab19" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub19-1">19.1 Закон Гука</button>
+                <button class="subtab-button" data-sub="sub19-2">19.2 Виды деформаций</button>
+            </div>
+            <div id="sub19-1" class="subtab-content active fade-in">
+                <h3>Деформации и напряжения. Растяжение, закон Гука</h3>
+                <p><strong>Деформация</strong> — изменение взаимного расположения точек тела, вызывающее внутренние напряжения. Упругие деформации (исчезают после снятия нагрузки), пластические (остаточные). Закон Гука для растяжения стержня: σ = Eε, где σ = F/S — нормальное напряжение, ε = Δl/l — относительное удлинение, E — модуль Юнга. Коэффициент Пуассона μ = –ε<sub>попер</sub>/ε<sub>прод</sub>. Потенциальная энергия упругой деформации при растяжении: U = ½Eε²·V (§73–76).</p>
+            </div>
+            <div id="sub19-2" class="subtab-content fade-in">
+                <h3>Сдвиг, кручение, изгиб</h3>
+                <p><strong>Деформация сдвига</strong>: касательное напряжение τ = Gγ, где γ — угол сдвига, G — модуль сдвига. <strong>Кручение</strong> стержня: момент сил M = f·φ, где φ — угол закручивания, f = G·I<sub>p</sub>/l (I<sub>p</sub> — полярный момент инерции сечения). <strong>Изгиб</strong> балки: стрела прогиба пропорциональна нагрузке, для консольной балки: δ = Fl³/(3EI) (§78–80).</p>
+            </div>
+        </div>
+
+        <div id="tab20" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub20-1">20.1 Законы Кеплера</button>
+            </div>
+            <div id="sub20-1" class="subtab-content active fade-in">
+                <h3>Закон всемирного тяготения. Законы Кеплера</h3>
+                <p>Ньютон обобщил законы Кеплера: 1) все планеты движутся по эллипсам, в одном из фокусов — Солнце; 2) радиус-вектор заметает равные площади за равные времена (следствие сохранения момента импульса); 3) квадраты периодов относятся как кубы больших полуосей: T²/a³ = const (одинакова для всех планет). Закон тяготения: F = GMm/r² выводится из этих законов (§55, §62).</p>
+            </div>
+        </div>
+
+        <div id="tab21" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub21-1">21.1 Поле Земли</button>
+                <button class="subtab-button" data-sub="sub21-2">21.2 Космос и приливы</button>
+            </div>
+            <div id="sub21-1" class="subtab-content active fade-in">
+                <h3>Движение в поле тяжести Земли. Маятник Фуко. Форма Земли</h3>
+                <p>Сила тяжести складывается из гравитационного притяжения и центробежного эффекта вращения Земли; ускорение свободного падения g зависит от широты. Форма Земли — геоид, сплюснутый у полюсов (§60, §66). <strong>Маятник Фуко</strong> — длинный маятник, плоскость качаний которого поворачивается из-за вращения Земли; угловая скорость поворота Ω = ω sinφ (ω — угловая скорость Земли, φ — широта) (§68).</p>
+            </div>
+            <div id="sub21-2" class="subtab-content fade-in">
+                <h3>ИСЗ. Космические скорости. Приливы</h3>
+                <p>Первая космическая скорость v₁ = √(GM/R) ≈ 7,9 км/с; вторая (параболическая) v₂ = √(2GM/R) ≈ 11,2 км/с; третья ≈ 16,7 км/с (относительно Земли для выхода из Солнечной системы) (§61). <strong>Приливы</strong> — результат неоднородности гравитационного поля Луны и Солнца; возникают приливообразующие силы, пропорциональные массе возмущающего тела и обратные кубу расстояния (§69).</p>
+            </div>
+        </div>
+
+        <div id="tab22" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub22-1">22.1 Гармонические</button>
+                <button class="subtab-button" data-sub="sub22-2">22.2 Затухающие</button>
+                <button class="subtab-button" data-sub="sub22-3">22.3 Сложение</button>
+            </div>
+            <div id="sub22-1" class="subtab-content active fade-in">
+                <h3>Гармонические колебания. Пружинный, математический, физический маятники</h3>
+                <p>Уравнение гармонического осциллятора: d²x/dt² + ω₀²x = 0; x = A cos(ω₀t+φ). Пружинный: ω₀ = √(k/m). Математический маятник: ω₀ = √(g/l). Физический маятник: ω₀ = √(mgl/I) (l — расстояние от оси до центра масс). Энергия гармонических колебаний: K = ½mω₀²A² sin²(ωt+φ), U = ½mω₀²A² cos²(ωt+φ), полная E = ½mω₀²A² = const (§39–41).</p>
+            </div>
+            <div id="sub22-2" class="subtab-content fade-in">
+                <h3>Затухающие и вынужденные колебания. Резонанс</h3>
+                <p>Затухающие колебания: m d²x/dt² = –kx – b dx/dt; x = A₀ e^{–βt} cos(ωt+φ), β = b/(2m), ω = √(ω₀²–β²). Декремент затухания δ = βT, добротность Q = π/δ = ω₀/(2β). Вынужденные колебания: m d²x/dt² + b dx/dt + kx = F₀ cos ωt; амплитуда A = F₀/(m√((ω₀²–ω²)²+4β²ω²)). Резонанс — максимум амплитуды при ω ≈ √(ω₀²–2β²).</p>
+            </div>
+            <div id="sub22-3" class="subtab-content fade-in">
+                <h3>Сложение гармонических колебаний. Фигуры Лиссажу</h3>
+                <p>Сложение колебаний одного направления: биения при близких частотах. Взаимно перпендикулярные колебания одинаковой частоты: траектория — эллипс. Фигуры Лиссажу — замкнутые траектории при кратных частотах (§39, задачи).</p>
+            </div>
+        </div>
+
+        <div id="tab23" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub23-1">23.1 Гидростатика</button>
+                <button class="subtab-button" data-sub="sub23-2">23.2 Кинематика жидкости</button>
+            </div>
+            <div id="sub23-1" class="subtab-content active fade-in">
+                <h3>Модель сплошной среды. Гидростатика</h3>
+                <p>Жидкость и газ рассматриваются как непрерывные среды. Массовые силы (тяжесть) и поверхностные (давление). Закон Паскаля: давление в покоящейся жидкости передаётся одинаково по всем направлениям. Закон Архимеда: на тело, погружённое в жидкость (газ), действует выталкивающая сила, равная весу вытесненной жидкости. Центр плавучести — центр масс вытесненного объёма; метацентр — точка приложения дополнительной выталкивающей силы при наклонении плавающего тела (§89–91).</p>
+            </div>
+            <div id="sub23-2" class="subtab-content fade-in">
+                <h3>Кинематика жидкости. Уравнение неразрывности</h3>
+                <p>Описание Лагранжа (индивидуальные частицы) и Эйлера (поля скорости). Линия тока — касательная к вектору скорости в данный момент; траектория — путь частицы. Трубка тока — совокупность линий тока, проходящих через замкнутый контур. Уравнение неразрывности для несжимаемой жидкости: div <strong>v</strong> = 0 или в интегральной форме S₁v₁ = S₂v₂ = const (поток скорости) (§93).</p>
+            </div>
+        </div>
+
+        <div id="tab24" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub24-1">24.1 Бернулли</button>
+                <button class="subtab-button" data-sub="sub24-2">24.2 Вязкость</button>
+                <button class="subtab-button" data-sub="sub24-3">24.3 Сопротивление</button>
+            </div>
+            <div id="sub24-1" class="subtab-content active fade-in">
+                <h3>Уравнение Бернулли. Истечение жидкости. Манометр Пито</h3>
+                <p>Для стационарного течения идеальной жидкости: p + ρgh + ½ρv² = const вдоль линии тока. Формула Торричелли: скорость истечения из отверстия v = √(2gh). Трубка Пито — измеряет скоростной напор (§94–95).</p>
+            </div>
+            <div id="sub24-2" class="subtab-content fade-in">
+                <h3>Вязкость. Формула Пуазейля. Число Рейнольдса</h3>
+                <p>Вязкое трение — внутреннее трение; касательное напряжение τ = η dv/dn (η — коэффициент вязкости). Течение Пуазейля в круглой трубе: объёмный расход Q = πR⁴Δp/(8ηl). Число Рейнольдса Re = ρvl/η — критерий подобия, определяет режим течения (ламинарный/турбулентный) (§96–98).</p>
+            </div>
+            <div id="sub24-3" class="subtab-content fade-in">
+                <h3>Тело в потоке. Лобовое сопротивление, подъёмная сила, эффект Магнуса</h3>
+                <p>Лобовое сопротивление — сила, направленная против скорости; при малых Re: F = 6πηRv (формула Стокса); при больших Re: F = C_x·½ρv²S. Подъёмная сила крыла — результат циркуляции скорости; эффект Магнуса — возникновение поперечной силы при вращении тела в потоке (§103–105).</p>
+            </div>
+        </div>
+
+        <div id="tab25" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub25-1">25.1 Волны</button>
+                <button class="subtab-button" data-sub="sub25-2">25.2 Звук</button>
+                <button class="subtab-button" data-sub="sub25-3">25.3 Интерференция</button>
+            </div>
+            <div id="sub25-1" class="subtab-content active fade-in">
+                <h3>Волны в сплошной среде. Уравнение плоской волны</h3>
+                <p>Механическая волна — распространение возмущения в упругой среде. Продольные (в газах, жидкостях, тв. телах) и поперечные (в тв. телах). Уравнение плоской монохроматической волны: ξ = A cos(ωt – kx + φ), k = ω/v. Волновое уравнение: ∂²ξ/∂x² = (1/v²) ∂²ξ/∂t². Скорость волны: в стержне v = √(E/ρ), в газе v = √(γp/ρ) (формула Лапласа) (§81–85).</p>
+            </div>
+            <div id="sub25-2" class="subtab-content fade-in">
+                <h3>Звуковые волны. Диапазон частот. Интенсивность. Ударные волны</h3>
+                <p>Звук — упругие волны в газах, жидкостях, твёрдых телах, воспринимаемые человеческим ухом (16 Гц – 20 кГц). Звуковое давление p_ac, интенсивность I = p_ac²/(2ρv). Громкость — субъективная характеристика, связана с логарифмом интенсивности (уровень в дБ). Ударные волны — разрывы параметров, возникающие при движении тела со сверхзвуковой скоростью (конус Маха).</p>
+            </div>
+            <div id="sub25-3" class="subtab-content fade-in">
+                <h3>Интерференция волн. Стоячие волны. Эффект Доплера</h3>
+                <p>Интерференция — сложение когерентных волн, образование устойчивой картины максимумов и минимумов. Стоячие волны в трубах — результат отражения; резонансные частоты. Эффект Доплера для звука: частота, воспринимаемая приёмником, ν' = ν (v+u<sub>пр</sub>)/(v–u<sub>ист</sub>) (v — скорость звука).</p>
+            </div>
+        </div>
+
+        <div id="tab26" class="tab-content">
+             <div class="subtabs-container">
+                <button class="subtab-button active" data-sub="sub26-1">26.1 Опыт Майкельсона</button>
+                <button class="subtab-button" data-sub="sub26-2">26.2 Релятивистская динамика</button>
+            </div>
+            <div id="sub26-1" class="subtab-content active fade-in">
+                <h3>Опыт Майкельсона–Морли. Постулаты Эйнштейна</h3>
+                <p>Опыт (1887) показал независимость скорости света от движения интерферометра, нулевой результат. Эйнштейн (1905): 1) принцип относительности — законы физики одинаковы во всех ИСО; 2) инвариантность скорости света c в вакууме. Преобразования Лоренца заменяют преобразования Галилея; кинематические следствия: относительность одновременности, сокращение длины, замедление времени (§5, §8, §22).</p>
+            </div>
+            <div id="sub26-2" class="subtab-content fade-in">
+                <h3>Релятивистская динамика. Энергия и импульс</h3>
+                <p>Релятивистский импульс: <strong>p</strong> = m<strong>v</strong>, m = m₀/√(1–v²/c²) — релятивистская масса. Энергия покоя E₀ = m₀c², полная энергия E = mc² = √(p²c² + m₀²c⁴). Кинетическая энергия K = E – m₀c². Связь энергии и импульса: (pc)² = E² – (m₀c²)². В релятивистской механике сохраняется полный импульс и полная энергия замкнутой системы (§13, §22).</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="app-footer glass-panel">
+        <div class="footer-note">26 билетов • D.V. Sivukhin Vol.1 Mechanics • Premium Edition</div>
+    </footer>
+</div>
+
+<div id="testModal" class="modal-overlay">
+    <div class="modal-glass-container">
+        <div class="modal-header">
+            <h2>Проверка знаний</h2>
+            <button id="closeTestBtn" class="close-icon">&times;</button>
+        </div>
+        <div id="quizContainer">
+            <div id="quizStartView">
+                <p class="quiz-intro">Тест сформирован на основе материалов Сивухина. Готовы проверить себя?</p>
+                <button id="startQuizAction" class="apple-button large">Начать</button>
+            </div>
+            
+            <div id="quizQuestionView" style="display:none;">
+                <div class="progress-bar-bg"><div id="progressBar" class="progress-bar-fill"></div></div>
+                <h3 id="questionText">Вопрос...</h3>
+                <div id="optionsContainer" class="options-list"></div>
+            </div>
+
+            <div id="quizResultView" style="display:none;">
+                <div class="result-circle">
+                    <span id="scoreValue">0%</span>
+                </div>
+                <h3>Результат</h3>
+                <p id="resultMessage">...</p>
+                <button id="restartQuizBtn" class="apple-button">Попробовать снова</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
